@@ -94,7 +94,7 @@ background-color: #5176cc;
     background-size: cover;
     border-radius : 100%;
     margin: auto;
-    border: solid 3px #1800ad;
+    border: solid 1px #1800ad;
  }
 
  .titleportrait { 
@@ -316,17 +316,50 @@ background-color:#cce6ed;
         .picturebox { 
             width: 200px; 
             height: 190px;
-            background-color:#cce6ed;
+            background-color:#e8f1f3;
             margin-top: 5px;
             margin-right: 50px;
             border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            border:#cce6ed outset 3px;
+
         }
+
+            .picturebox_image { 
+                margin-bottom: 25px;
+                width: 180px; 
+                height: 150px;
+                background-image: url("pfp.jpg");
+                background-repeat: no-repeat;
+                background-attachment: center;
+                background-size: cover;
+                border-radius : 3px;
+                border:#cce6ed inset 3px;
+            }
+
         .wheretofindmebox { 
             width: 200px; 
             height: 200px;
             background-color:#cce6ed;
+            color: #1800ad;
             border-radius: 5px;
             margin-left: 0px;
+            font-family: "Pinyon Script", cursive;
+            font-weight: normal;
+            font-size: 13px;
+            text-align: center;
         }
+
+        .fa fa-instagram{ 
+            font-size: 100px;
+        }
+
+
+
+
+
 
 
