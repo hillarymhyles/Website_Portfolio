@@ -155,9 +155,9 @@ audio {
   background-repeat: no-repeat;
   background-attachment: center;
   background-size: cover;
-  justify-content: center;
-  align-items: center;
   border-radius: 100%;
+  box-shadow: 3px 3px #4f98c5, 8px 8px #b6d8ee;
+
 }
 
 .calendar {
@@ -339,11 +339,70 @@ div.picturebox_wheretofindmebox {
 
 
 .current_read_box {
+  box-sizing: border-box;
+  width: 100%;
   height: 230px;
   background-color: #cce6ed;
   display: flex;
+ align-items: center;
+  justify-content: left;
   margin-top: 20px;
   border-radius: 5px;
   color: #1800ad;
   box-shadow: 5px 5px 5px #073957;
+  padding : 20px;
 }
+
+#book_image {
+  width: 150px;
+  height: 200px;
+  background-image: url("pfp.jpg");
+  background-repeat: no-repeat;
+  background-attachment: right;
+  background-size: cover;
+  border-radius: 5px;
+  box-shadow: 5px 5px  #52a5da;
+ 
+}
+
+
+.book_info {
+  box-sizing: border-box;
+  justify-content: left;
+  width: 70%;
+  height: 200px;
+  padding-right: 20px;}
+
+  .book_section_title {
+ font-family: 'DM Sans'; 
+  font-size: 15px;
+  font-weight: normal;  
+  margin-bottom: 5px;
+  margin-top: 0px;
+  padding : 0;
+
+  }
+
+  #book_title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 30px;
+  padding: 0px;
+  margin: 0px;
+  } 
+
+  #book_author {
+  font-family : 'DM Sans';
+  font-weight: normal;
+  font-size: 20px;
+  padding: 0px; 
+  margin: 0px;
+  }
+
+  #book_review {
+  font-family : 'DM Sans'; 
+  font-weight: normal;
+  font-size: 15px;
+  padding: 0px; 
+  margin-top: 5px;
+  margin-left: 10px;
+  }
