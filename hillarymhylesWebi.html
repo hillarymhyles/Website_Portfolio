@@ -20,9 +20,15 @@
             <div class="song_info">
               <h4 id="title_song">Music_Title</h4>
               <h5 id="artist_name">Artist</h5>
-              <audio controls loop>
-                <source src="SISTAR19(씨스타19) - Ma Boy Music Video.mp3" type="audio/ogg">
-              </audio>
+              <div class="audio_controller">
+
+              <button id="prev_song"><i class="fa fa-step-backward" aria-hidden="true"></i></button>
+
+              <button id="play_or_pause" onclick="pause_function()"><i class="fa fa-play-circle" aria-hidden="true"></i> </button>
+
+              <button id="next_song" ><i class="fa fa-step-forward" aria-hidden="true"></i></button>
+              </div>
+              
             </div>
           </div>
          
