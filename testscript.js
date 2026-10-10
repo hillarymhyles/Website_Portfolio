@@ -1,6 +1,6 @@
-function  pause_function() { 
+function  change(play_or_pause) { 
 
-document.getElementById("play_or_pause").style 
+change.document.getElementById.style.className="fa fa-pause-circle";
 
 }
 

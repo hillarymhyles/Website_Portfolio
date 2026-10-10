@@ -79,6 +79,7 @@ audio {
 }
 
 #prev_song, #next_song, #play_or_pause { 
+  cursor: pointer;
   margin-left: 20px;
   background-color: 0; 
 
