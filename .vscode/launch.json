@@ -20,22 +20,27 @@
             "type": "firefox",
             "request": "launch",
             "reAttach": true,
-            "name": "Launch index.html",
-            "file": "${workspaceFolder}/index.html"
-        },
-        {
-            "type": "firefox",
-            "request": "launch",
-            "reAttach": true,
             "name": "Launch localhost",
             "url": "http://localhost/index.html",
             "webRoot": "${workspaceFolder}"
         },
         {
-            "type": "msedge",
+            "type": "firefox",
+            "request": "attach",
+            "name": "Attach"
+        },
+        {
+            "name": "Launch Chrome",
             "request": "launch",
-            "name": "Open home.html",
-            "file": "c:\\Users\\Administrator\\Documents\\GitHub\\Website_Portfolio\\home.html"
+            "type": "chrome",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Open hillarymhylesWebi.htm",
+            "url": "file:///c%3A/Users/Administrator/Documents/GitHub/Website_Portfolio/hillarymhylesWebi.htm"
         }
     ]
 }
