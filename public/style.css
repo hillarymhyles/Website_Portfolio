@@ -33,7 +33,7 @@ body {
   height: 200px;
   border-radius: 5px 5px 0 0;
   margin: auto;
-  background-image: url("Telephone232.jpg");
+  background-image: url("public/img/Telephone232.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -129,7 +129,7 @@ align-items: end;
 .image {
   width: 67%;
   aspect-ratio: 1 / 1;
-  background-image: url("pfp.jpg");
+  background-image: url("public/img/bluewhalecat.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
