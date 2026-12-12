@@ -33,7 +33,7 @@ body {
   height: 200px;
   border-radius: 5px 5px 0 0;
   margin: auto;
-  background-image: url("public/img/Telephone232.jpg");
+background-image: url("../public/img/Telephone232.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -129,7 +129,7 @@ align-items: end;
 .image {
   width: 67%;
   aspect-ratio: 1 / 1;
-  background-image: url("public/img/bluewhalecat.jpg");
+  background-image: url("bluewhalecat.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -350,6 +350,191 @@ SAMPLE ART BOX
   from {opacity: .4}
   to {opacity: 1}
 }
+
+
+
+
+/* =========================
+   COMMISSION CARD
+========================= */
+
+/* MAIN CONTAINER */
+.artcom-page {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* COMMISSION CARD */
+.artcom-card {
+    background: #c7e9ed;
+    border: 3px solid #b5e4ed;
+    border-radius: 14px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: #17177b;
+    font-family: "DM Sans", sans-serif;
+}
+
+.artcom-card:hover {
+    transform: translateY(-3px);
+}
+
+/* SELECTED CARD */
+.artcom-card.artcom-selected {
+    border: 3px solid #43e6ae;
+    box-shadow: 0 0 12px #43e6ae,
+                0 0 22px rgba(67, 230, 174, 0.4);
+    transform: scale(1.01);
+}
+
+/* IMAGE */
+.artcom-image-wrapper {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border: 2px solid #547cc0;
+    border-radius: 14px;
+}
+
+.artcom-preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BADGES */
+.artcom-badges {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 12px;
+    flex-wrap: wrap;
+}
+
+.artcom-slot-badge,
+.artcom-delivery-badge {
+    background: #64e5b8;
+    padding: 5px 9px;
+    border-radius: 7px;
+    color: #145b77;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* TITLE */
+.artcom-title {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 600;
+    color: #17177b;
+    margin: 0 0 8px;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+}
+
+/* DIVIDER */
+.artcom-divider {
+    border: none;
+    height: 2px;
+    background: #547cc0;
+    margin: 8px 0 14px;
+}
+
+/* DETAILS */
+.artcom-details {
+    padding-left: 9px;
+    color: #17177b;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.artcom-detail-item {
+    margin: 0 0 3px;
+    line-height: 1.4;
+}
+
+/* PRICE */
+.artcom-price {
+    text-align: right;
+    font-family: "Pixelify Sans", sans-serif;
+    font-weight: 700;
+    font-size: 27px;
+    color: #17177b;
+    margin-top: 8px;
+    line-height: 1;
+}
+
+/* SELECTION */
+.artcom-selection {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.artcom-selection-text {
+    color: white;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+/* BUTTON */
+.artcom-continue-button {
+    background: #55e3b2;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 14px;
+    color: #164e71;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.artcom-continue-button:hover:not(:disabled) {
+    background: #35c998;
+    transform: translateY(-2px);
+}
+
+.artcom-continue-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+    .artcom-card {
+        padding: 15px;
+    }
+
+    .artcom-image-wrapper {
+        height: 200px;
+    }
+
+    .artcom-details {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .artcom-badges {
+        justify-content: flex-end;
+    }
+
+    .artcom-price {
+        margin-top: 15px;
+    }
+}
+
+.card_commision1,
+.card_commision2,
+.card_commision3 {
+    margin-bottom: 15px;
+}
+
 
 /* =========================
    SMALL SCREENS
