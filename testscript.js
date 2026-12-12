@@ -30,42 +30,58 @@ function showSlides(n) {
 
 
 
-const artcomCard = document.getElementById("artcom-bust-card");
+document.addEventListener("DOMContentLoaded", function () {
 
-const artcomContinue = document.getElementById(
-    "artcom-continue-button"
-);
+    const cards = document.querySelectorAll(".artcom-card");
+    const continueButton = document.getElementById("artcom-continue-button");
 
-const artcomSelectionText = document.getElementById(
-    "artcom-selection-text"
-);
+    let selectedCommission = null;
 
-let artcomIsSelected = false;
+    // Initially disable button
+    continueButton.disabled = true;
 
-// SELECT / DESELECT CARD
-artcomCard.addEventListener("click", () => {
+    // Listen for card clicks
+    cards.forEach(function(card) {
 
-    artcomIsSelected = !artcomIsSelected;
+        card.addEventListener("click", function() {
 
-    artcomCard.classList.toggle(
-        "artcom-selected",
-        artcomIsSelected
-    );
+            // Remove previous selection
+            cards.forEach(function(item) {
+                item.classList.remove("artcom-selected");
+            });
 
-    artcomContinue.disabled = !artcomIsSelected;
+            // Highlight clicked card
+            card.classList.add("artcom-selected");
 
-    artcomSelectionText.textContent = artcomIsSelected
-        ? "✓ Bust Illustration selected!"
-        : "Click to select your commission.";
+            // Save selected commission
+            selectedCommission = card.getAttribute("data-commission");
 
-});
+            // Enable button
+            continueButton.disabled = false;
 
-// NEXT PAGE
-artcomContinue.addEventListener("click", () => {
+            console.log("Selected:", selectedCommission);
 
-    if (artcomIsSelected) {
-        window.location.href =
-            "next.html?commission=bust-illustration";
-    }
+        });
+
+    });
+
+    // Footer button
+    continueButton.addEventListener("click", function() {
+
+        if (selectedCommission === null) return;
+
+        if (selectedCommission === "bust") {
+            window.location.href = "bust.html";
+        }
+
+        else if (selectedCommission === "halfbody") {
+            window.location.href = "halfbody.html";
+        }
+
+        else if (selectedCommission === "fullbody") {
+            window.location.href = "fullbody.html";
+        }
+
+    });
 
 });
