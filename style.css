@@ -230,6 +230,7 @@ body {
 
 .Do_dont {
     text-align: justify;
+    color : var(--text-color);
 }
 
 .do_and_dont_title {

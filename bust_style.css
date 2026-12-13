@@ -1,0 +1,450 @@
+
+/* ========================================
+   1. CUSTOMIZATION
+======================================== */
+
+:root {
+    /* COLORS */
+    --background: #5176cc;
+    --menu-bg: #65f1ba;
+    --box-bg: #cce6ed;
+    --card-bg: #c7e9ed;
+    --pink: #ff66c4;
+    --text-color: #1800ad;
+    --card-text: #17177b;
+    --white: #fdfdfd;
+
+    /* DESIGN */
+    --radius: 5px;
+    --shadow: 5px 5px 5px #073957;
+    --spacing: 12px;
+
+    /* SIZES */
+    --template-width: 1000px;
+    --sidebar-width: 35%;
+    --content-width: 64%;
+}
+
+
+/* ========================================
+   2. GLOBAL SETTINGS
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.template {
+    width: 100%;
+    max-width: var(--template-width);
+    min-height: 100vh;
+    margin: auto;
+    padding: 10px;
+    padding-bottom: 75px;
+}
+
+
+/* ========================================
+   3. MAIN CONTENT LAYOUT
+======================================== */
+
+.contents {
+    width: 100%;
+    min-height: 100%;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.box1 {
+    width: var(--sidebar-width);
+    min-width: 0;
+    padding: 5px;
+}
+
+.box2 {
+    width: var(--content-width);
+    min-width: 0;
+    padding: 5px;
+}
+
+#sub_box,
+#sub_box2 {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 10px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background-color: var(--box-bg);
+    box-shadow: var(--shadow);
+}
+
+#sub_box {
+    color: var(--text-color);
+    font-family: "DM Sans", sans-serif;
+}
+
+#sub_box2 {
+    color: var(--card-text);
+    font-family: "DM Sans", sans-serif;
+}
+
+
+/* ========================================
+   4. REQUEST PAGE HEADINGS
+======================================== */
+
+.request-heading {
+    margin: 8px 0 12px;
+    color: var(--white);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(24px, 4vw, 35px);
+    text-align: center;
+    text-shadow: var(--shadow);
+}
+
+.request-title,
+.commission-heading {
+    margin: 8px 0;
+    color: var(--text-color);
+    font-family: "Pixelify Sans", sans-serif;
+    text-align: center;
+}
+
+
+/* ========================================
+   5. CUSTOMER FORM
+======================================== */
+
+#commissionForm label {
+    display: block;
+    margin: 10px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#commissionForm input,
+#commissionForm textarea,
+#commissionForm select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #8bbbcf;
+    border-radius: var(--radius);
+    background-color: var(--white);
+    color: var(--text-color);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+#commissionForm textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+#commissionForm input:focus,
+#commissionForm textarea:focus,
+#commissionForm select:focus {
+    outline: 2px solid var(--pink);
+}
+
+#commissionForm hr {
+    margin: 12px 0;
+    border: none;
+    border-top: 1px solid #8bbbcf;
+}
+
+
+/* ========================================
+   6. COMMISSION PREVIEW
+======================================== */
+
+.sample_art {
+    width: 100%;
+    min-height: 220px;
+    border: 2px solid #547cc0;
+    border-radius: var(--radius);
+    background-image: url("sample-art.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.commission-price {
+    margin: 8px 0;
+    color: var(--card-text);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 25px;
+    text-align: right;
+}
+
+
+/* ========================================
+   7. COMMISSION INFORMATION
+======================================== */
+
+#description,
+#important-notes,
+#delivery-time {
+    margin: 12px 0;
+    padding: 8px;
+    border-radius: var(--radius);
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#description h2,
+#important-notes h2,
+#delivery-time h2,
+#commission-calculator h2 {
+    margin: 8px 0;
+    color: var(--text-color);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+#description p,
+#important-notes p,
+#delivery-time p {
+    margin: 6px 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   8. ADD-ON CALCULATOR
+======================================== */
+
+#commission-calculator {
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--card-text);
+}
+
+.addon-item,
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #9ccbd4;
+}
+
+.addon-item p {
+    margin: 3px 0 0;
+    font-size: 12px;
+}
+
+.addon-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: #43c99a;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   9. CHARACTER QUANTITY
+======================================== */
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.quantity-control button {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--menu-bg);
+    color: var(--text-color);
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.quantity-control button:hover {
+    background-color: var(--pink);
+    color: var(--white);
+}
+
+#characterCount {
+    font-weight: bold;
+}
+
+
+/* ========================================
+   10. PRICE SUMMARY
+======================================== */
+
+.price-summary {
+    margin-top: 12px;
+}
+
+.price-summary .price-row {
+    padding: 5px 0;
+    border: none;
+}
+
+.final-total {
+    margin: 8px 0;
+    color: var(--text-color);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 19px;
+}
+
+
+/* ========================================
+   11. PAYMENT INPUT
+======================================== */
+
+.payment-input {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: var(--radius);
+    background-color: var(--menu-bg);
+}
+
+.payment-input label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.payment-input input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #8bbbcf;
+    border-radius: var(--radius);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+}
+
+.payment-input p {
+    margin: 6px 0 0;
+    color: var(--card-text);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   12. NAVIGATION BUTTONS
+======================================== */
+
+.artcom-selection {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.artcom-selection-text {
+    margin-bottom: 6px;
+    color: var(--card-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.artcom-continue-button {
+    padding: 7px 16px;
+    background-color: #55e3b2;
+    border: none;
+    border-radius: var(--radius);
+    color: #164e71;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.artcom-continue-button:hover:not(:disabled) {
+    background-color: #35c998;
+    transform: translateY(-2px);
+}
+
+.artcom-continue-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   13. FOOTER
+======================================== */
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+
+    width: 80%;
+    padding: 9px;
+    background-color: var(--pink);
+    color: white;
+    text-align: center;
+    box-sizing: border-box;
+
+    border-radius: 15px 15px 0 0;
+    box-shadow: 10px 10px 10px #073957;
+}
+
+
+/* ========================================
+   14. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    .contents {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .box1,
+    .box2 {
+        width: 100%;
+    }
+
+    #sub_box,
+    #sub_box2 {
+        padding: 14px;
+    }
+
+    .request-heading {
+        font-size: 25px;
+    }
+
+    #commission-calculator {
+        padding: 8px;
+    }
+
+    .sample_art {
+        min-height: 180px;
+    }
+
+    footer {
+        width: 95%;
+    }
+}

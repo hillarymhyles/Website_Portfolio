@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Half-body Commission Request | hillarymhylesWebi</title>
+
+    <link rel="stylesheet" href="bust_style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="template">
+
+    <h1 class="request-heading">Request Details;</h1>
+
+    <div class="contents">
+
+        <!-- LEFT COLUMN -->
+        <div class="box1">
+
+            <div id="sub_box">
+
+                <h2 class="request-title">Your Information</h2>
+
+                <form id="commissionForm">
+
+                    <label for="username">Username *</label>
+                    <input type="text" id="username"
+                           name="username" required
+                           placeholder="Your username">
+
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email"
+                           name="email" required
+                           placeholder="example@email.com">
+
+                    <hr>
+
+                    <h3>Character Reference</h3>
+
+                    <label for="characterReference">
+                        Upload Character Reference *
+                    </label>
+
+                    <input type="file"
+                           id="characterReference"
+                           name="characterReference"
+                           accept="image/*"
+                           required>
+
+                    <label for="pose">Pose and Expression *</label>
+                    <textarea id="pose" name="pose"
+                              required
+                              placeholder="Describe your desired pose, expression, or mood..."></textarea>
+
+                    <label for="colors">Color Preferences *</label>
+                    <textarea id="colors" name="colors"
+                              required
+                              placeholder="Preferred colors or background colors..."></textarea>
+
+                    <label for="details">Additional Details *</label>
+                    <textarea id="details" name="details"
+                              required
+                              placeholder="Accessories, clothing, and other details..."></textarea>
+
+                    <label for="usage">Intended Usage *</label>
+                    <select id="usage" name="usage" required>
+                        <option value="">Select usage</option>
+                        <option value="Personal Use">Personal Use</option>
+                        <option value="Commercial Use">Commercial Use</option>
+                    </select>
+
+                    <label for="instructions">Other Instructions *</label>
+                    <textarea id="instructions"
+                              name="instructions"
+                              required
+                              placeholder="Anything else I should know?"></textarea>
+
+                    <hr>
+
+                    <label for="referenceLink">
+                        Additional Reference Link (Optional)
+                    </label>
+
+                    <input type="url"
+                           id="referenceLink"
+                           name="referenceLink"
+                           placeholder="https://">
+
+                    <label for="otherRequest">Other Requests (Optional)</label>
+
+                    <textarea id="otherRequest"
+                              name="otherRequest"
+                              placeholder="Additional notes..."></textarea>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+        <div class="box2">
+
+            <div id="sub_box2">
+
+                <h1 class="commission-heading">
+                    Half-body Character Illustration
+                </h1>
+
+                <!-- AVAILABLE SLOTS -->
+                <p class="slot-count">
+                    ✦ 4 Available Slots ✦
+                </p>
+
+                <div class="sample_art"></div>
+
+                <h2 class="commission-price">$40.00</h2>
+
+
+                <!-- DESCRIPTION -->
+                <section id="description">
+
+                    <h2>Description</h2>
+
+                    <p id="description-1">Half-body character illustration, from the waist or chest up.</p>
+                    <p id="description-2">Simple background included.</p>
+                    <p id="description-3">Custom poses, outfits, and expressions.</p>
+                    <p id="description-4">High-resolution digital file (PNG).</p>
+                    <p id="description-5">Personal usage rights.</p>
+
+                </section>
+
+
+                <!-- IMPORTANT NOTES -->
+                <section id="important-notes">
+
+                    <h2>✦ IMPORTANT NOTES</h2>
+
+                    <p id="note-1">Please provide clear character references.</p>
+                    <p id="note-2">Major changes after sketch approval may incur additional fees.</p>
+                    <p id="note-3">Personal use is included.</p>
+                    <p id="note-4">Payment is 50% upfront and 50% upon completion, or you may also pay 100% upfront.</p>
+                    <p id="note-5">No refunds once the illustration is completed.</p>
+
+                </section>
+
+
+                <!-- DELIVERY -->
+                <section id="delivery-time">
+
+                    <h2>Estimated Delivery Time</h2>
+
+                    <p id="delivery-1">5–10 business days after payment confirmation.</p>
+                    <p id="delivery-2">Turnaround time may vary depending on complexity, workload, and revision requests.</p>
+                    <p id="delivery-3">I will keep you updated on the progress of your commission.</p>
+
+                </section>
+
+
+                <!-- ADD-ONS -->
+                <section id="commission-calculator">
+
+                    <h2>Optional Add-ons</h2>
+
+                    <p>Select additional services for your commission.</p>
+
+                    <div class="price-row">
+                        <span>Base Illustration</span>
+                        <strong>$40.00</strong>
+                    </div>
+
+
+                    <!-- ADDITIONAL CHARACTERS -->
+                    <div class="addon-item">
+
+                        <div>
+                            <strong>Additional Characters</strong>
+                            <p>$15.00 per character</p>
+                        </div>
+
+                        <div class="quantity-control">
+                            <button type="button" id="minusCharacter">−</button>
+                            <span id="characterCount">0</span>
+                            <button type="button" id="plusCharacter">+</button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHECKBOX ADD-ONS -->
+                    <label class="addon-item">
+                        <span>
+                            <strong>Detailed Accessories</strong>
+                            <p>+$10.00</p>
+                        </span>
+
+                        <input type="checkbox"
+                               class="addon-checkbox"
+                               data-name="Detailed Accessories"
+                               value="10">
+                    </label>
+
+
+                    <label class="addon-item">
+                        <span>
+                            <strong>Complex Background</strong>
+                            <p>+$20.00</p>
+                        </span>
+
+                        <input type="checkbox"
+                               class="addon-checkbox"
+                               data-name="Complex Background"
+                               value="20">
+                    </label>
+
+
+                    <label class="addon-item">
+                        <span>
+                            <strong>Commercial Usage</strong>
+                            <p>+$30.00</p>
+                        </span>
+
+                        <input type="checkbox"
+                               class="addon-checkbox"
+                               data-name="Commercial Usage"
+                               value="30">
+                    </label>
+
+
+                    <label class="addon-item">
+                        <span>
+                            <strong>Rush Order (3 Days)</strong>
+                            <p>+$25.00</p>
+                        </span>
+
+                        <input type="checkbox"
+                               class="addon-checkbox"
+                               data-name="Rush Order"
+                               value="25">
+                    </label>
+
+
+                    <!-- PRICE SUMMARY -->
+                    <div class="price-summary">
+
+                        <div class="price-row">
+                            <span>Base Price</span>
+                            <span id="summaryBase">$40.00</span>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Add-ons Subtotal</span>
+                            <span id="addonTotal">$0.00</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="price-row final-total">
+                            <strong>Total Amount</strong>
+                            <strong id="finalTotal">$40.00</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUSTOMER PAYMENT AMOUNT -->
+                    <div class="payment-input">
+
+                        <label for="paymentAmount">
+                            Amount You Wish to Pay ($)
+                        </label>
+
+                        <input type="number"
+                               id="paymentAmount"
+                               min="40"
+                               step="0.01"
+                               value="40.00"
+                               required>
+
+                        <p>
+                            You may pay more than the calculated
+                            commission total, but the amount cannot
+                            be lower than the total.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTINUE -->
+                <div class="artcom-selection">
+
+                    <p class="artcom-selection-text">
+                        Please review your request before continuing.
+                    </p>
+
+                    <button type="submit"
+                            form="commissionForm"
+                            class="artcom-continue-button"
+                            id="continueButton">
+
+                        Continue Checkout →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CANCEL FOOTER -->
+<footer>
+
+    <button class="artcom-continue-button cancel-button"
+            id="cancelButton">
+
+        ← Cancel
+
+    </button>
+
+</footer>
+
+
+<script src="bust_javascript.js"></script>
+
+</body>
+</html>
