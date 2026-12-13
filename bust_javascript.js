@@ -1,11 +1,15 @@
 
+const API_BASE_URL = "https://ideal-fishstick-5gx6j69wxxgwc75p5-3000.app.github.dev";
+
 /* ========================================
    1. COMMISSION SETTINGS
 ======================================== */
 
-const BASE_PRICE = 50;
+const COMMISSION_TYPE = "bust";
+const COMMISSION_NAME = "Bust";
+const BASE_PRICE = 30;
 const CHARACTER_PRICE = 15;
-const MAX_CHARACTERS = 3;
+const MAX_CHARACTERS = 2;
 
 let characterCount = 0;
 
@@ -18,7 +22,7 @@ const paymentInput = document.getElementById("paymentAmount");
 ======================================== */
 
 function formatUSD(amount) {
-    return amount.toLocaleString("en-US", {
+    return Number(amount).toLocaleString("en-US", {
         style: "currency",
         currency: "USD"
     });
@@ -31,7 +35,6 @@ function formatUSD(amount) {
 
 document.getElementById("minusCharacter")
     .addEventListener("click", () => {
-
         if (characterCount > 0) {
             characterCount--;
         }
@@ -39,10 +42,8 @@ document.getElementById("minusCharacter")
         updateCharacterCount();
     });
 
-
 document.getElementById("plusCharacter")
     .addEventListener("click", () => {
-
         if (characterCount < MAX_CHARACTERS) {
             characterCount++;
         }
@@ -50,34 +51,46 @@ document.getElementById("plusCharacter")
         updateCharacterCount();
     });
 
-
 function updateCharacterCount() {
-
-    document.getElementById("characterCount")
-        .textContent = characterCount;
+    document.getElementById("characterCount").textContent =
+        characterCount;
 
     calculateTotal();
 }
 
 
 /* ========================================
-   4. PRICE CALCULATOR
+   4. ADD-ON HELPERS
+======================================== */
+
+function isAddonChecked(addonName) {
+    return Array.from(
+        document.querySelectorAll(".addon-checkbox:checked")
+    ).some(addon =>
+        addon.dataset.name.trim().toLowerCase() ===
+        addonName.trim().toLowerCase()
+    );
+}
+
+
+/* ========================================
+   5. PRICE CALCULATOR
 ======================================== */
 
 function calculateTotal() {
-
     let addonTotal = characterCount * CHARACTER_PRICE;
 
     const selectedAddons = [];
 
     document.querySelectorAll(".addon-checkbox:checked")
         .forEach(addon => {
+            const price = Number(addon.value);
 
-            addonTotal += Number(addon.value);
+            addonTotal += price;
 
             selectedAddons.push({
                 name: addon.dataset.name,
-                price: Number(addon.value)
+                price
             });
         });
 
@@ -90,26 +103,28 @@ function calculateTotal() {
 
     const finalTotal = BASE_PRICE + addonTotal;
 
-    document.getElementById("summaryBase")
-        .textContent = formatUSD(BASE_PRICE);
+    document.getElementById("summaryBase").textContent =
+        formatUSD(BASE_PRICE);
 
-    document.getElementById("addonTotal")
-        .textContent = formatUSD(addonTotal);
+    document.getElementById("addonTotal").textContent =
+        formatUSD(addonTotal);
 
-    document.getElementById("finalTotal")
-        .textContent = formatUSD(finalTotal);
+    document.getElementById("finalTotal").textContent =
+        formatUSD(finalTotal);
 
-    // Update minimum payment
     paymentInput.min = finalTotal.toFixed(2);
 
-    // Update payment automatically if it is blank,
-    // invalid, or still equal to the previous total.
-    const previousTotal = Number(paymentInput.dataset.total || BASE_PRICE);
+    const previousTotal = Number(
+        paymentInput.dataset.total || BASE_PRICE
+    );
+
     const currentPayment = Number(paymentInput.value);
 
-    if (!paymentInput.value || currentPayment === previousTotal ||
-        currentPayment < finalTotal) {
-
+    if (
+        !paymentInput.value ||
+        currentPayment === previousTotal ||
+        currentPayment < finalTotal
+    ) {
         paymentInput.value = finalTotal.toFixed(2);
     }
 
@@ -124,7 +139,10 @@ function calculateTotal() {
 }
 
 
-// Recalculate whenever a checkbox changes
+/* ========================================
+   6. ADD-ON EVENTS
+======================================== */
+
 document.querySelectorAll(".addon-checkbox")
     .forEach(addon => {
         addon.addEventListener("change", calculateTotal);
@@ -132,42 +150,58 @@ document.querySelectorAll(".addon-checkbox")
 
 
 /* ========================================
-   5. PAYMENT VALIDATION
+   7. PAYMENT VALIDATION
 ======================================== */
 
 paymentInput.addEventListener("input", () => {
-
     const total = calculateTotal().finalTotal;
     const payment = Number(paymentInput.value);
 
-    if (paymentInput.value === "" || payment < total) {
-
+    if (
+        paymentInput.value === "" ||
+        !Number.isFinite(payment) ||
+        payment < total
+    ) {
         paymentInput.setCustomValidity(
             `Payment must be at least ${formatUSD(total)}.`
         );
-
     } else {
-
         paymentInput.setCustomValidity("");
     }
-
 });
 
 
 /* ========================================
-   6. FORM VALIDATION
+   8. COMMERCIAL USAGE
 ======================================== */
 
-form.addEventListener("submit", function(event) {
+const usageSelect = document.getElementById("usage");
 
+const commercialAddon = document.querySelector(
+    '.addon-checkbox[data-name="Commercial Usage"]'
+);
+
+usageSelect.addEventListener("change", () => {
+    if (commercialAddon) {
+        commercialAddon.checked =
+            usageSelect.value === "Commercial Use";
+    }
+
+    calculateTotal();
+});
+
+
+/* ========================================
+   9. SUBMIT COMMISSION TO BACKEND
+======================================== */
+
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    // Check all required fields
     if (!form.reportValidity()) {
         return;
     }
 
-    // Check reference image
     const referenceFile =
         document.getElementById("characterReference").files[0];
 
@@ -176,13 +210,13 @@ form.addEventListener("submit", function(event) {
         return;
     }
 
-    // Check payment
     const prices = calculateTotal();
     const payment = Number(paymentInput.value);
 
-    if (!Number.isFinite(payment) ||
-        payment < prices.finalTotal) {
-
+    if (
+        !Number.isFinite(payment) ||
+        payment < prices.finalTotal
+    ) {
         paymentInput.setCustomValidity(
             `Please enter at least ${formatUSD(prices.finalTotal)}.`
         );
@@ -193,85 +227,166 @@ form.addEventListener("submit", function(event) {
 
     paymentInput.setCustomValidity("");
 
-    // Gather customer information
+    /* Customer information */
+
     const customer = {
         username: document.getElementById("username").value.trim(),
         email: document.getElementById("email").value.trim(),
 
+        commissionType: COMMISSION_NAME,
+
         pose: document.getElementById("pose").value.trim(),
         colors: document.getElementById("colors").value.trim(),
         details: document.getElementById("details").value.trim(),
-        usage: document.getElementById("usage").value,
-        instructions: document.getElementById("instructions").value.trim(),
 
-        referenceLink: document.getElementById("referenceLink").value.trim(),
-        otherRequest: document.getElementById("otherRequest").value.trim(),
+        usage: usageSelect.value,
+
+        instructions:
+            document.getElementById("instructions").value.trim(),
+
+        referenceLink:
+            document.getElementById("referenceLink").value.trim(),
+
+        otherRequest:
+            document.getElementById("otherRequest").value.trim(),
 
         referenceFileName: referenceFile.name,
         referenceFileType: referenceFile.type,
 
-        characterCount: characterCount,
-        addons: prices.addons,
+        // First character is included in the base price.
+        characterCount: characterCount + 1,
 
+        addons: prices.addons,
         basePrice: prices.basePrice,
         addonTotal: prices.addonTotal,
         finalTotal: prices.finalTotal,
         paymentAmount: payment
     };
 
-    // Save request for checkout page
+
+    /* Data sent to the COBOL backend */
+
+    const requestData = {
+        username: customer.username,
+        email: customer.email,
+
+        commissionType: COMMISSION_TYPE,
+        characterCount: customer.characterCount,
+
+        detailedAccessories:
+            isAddonChecked("Detailed Accessories"),
+
+        complexBackground:
+            isAddonChecked("Complex Background"),
+
+        commercialUsage:
+            isAddonChecked("Commercial Usage"),
+
+        rushOrder:
+            isAddonChecked("Rush Order"),
+
+        pose: customer.pose,
+        colors: customer.colors,
+        details: customer.details,
+
+        usageType: customer.usage,
+        instructions: customer.instructions,
+
+        referenceLink: customer.referenceLink,
+        otherRequest: customer.otherRequest
+    };
+
+
+    /* Prevent repeated submissions */
+
+    const submitButton = form.querySelector(
+        'button[type="submit"], input[type="submit"]'
+    );
+
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+
     try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/commissions`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestData)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to submit commission."
+            );
+        }
+
+
+        /* Use the backend's calculated prices */
+
+        customer.requestId = result.requestId;
+        customer.status = result.status;
+
+        customer.basePrice = result.pricing.basePrice;
+        customer.addonTotal = result.pricing.addonTotal;
+        customer.finalTotal = result.pricing.finalTotal;
+
+
+        /* Save order for checkout page */
+
         sessionStorage.setItem(
             "commissionRequest",
             JSON.stringify(customer)
         );
+
+        alert(
+            `Commission request submitted successfully!\n\n` +
+            `Request ID: ${result.requestId}\n` +
+            `Total: ${formatUSD(result.pricing.finalTotal)}`
+        );
+
+        window.location.href = "checkout.html";
+
     } catch (error) {
-        alert("Unable to save your request. Please try again.");
-        return;
+        console.error("Submission error:", error);
+
+        alert(
+            "Unable to submit your commission.\n\n" +
+            error.message
+        );
+
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+        }
     }
-
-    // Proceed to checkout
-    window.location.href = "verification.html";
-
 });
 
 
 /* ========================================
-   7. CANCEL BUTTON
+   10. CANCEL BUTTON
 ======================================== */
 
 document.getElementById("cancelButton")
     .addEventListener("click", () => {
-
         if (window.history.length > 1) {
             window.history.back();
         } else {
-            window.location.href = "index.html";
+            window.location.href = "hillarymhylesWebi.html";
         }
-
     });
 
 
 /* ========================================
-   8. INITIAL CALCULATION
+   11. INITIAL CALCULATION
 ======================================== */
 
 paymentInput.dataset.total = BASE_PRICE.toFixed(2);
 
 calculateTotal();
-
-
-const usageSelect = document.getElementById("usage");
-
-const commercialAddon = document.querySelector(
-    '.addon-checkbox[data-name="Commercial Usage"]'
-);
-
-usageSelect.addEventListener("change", () => {
-
-    commercialAddon.checked =
-        usageSelect.value === "Commercial Use";
-
-    calculateTotal();
-
-});

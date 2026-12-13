@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Hillarymhyles Webi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #faf7f5;
+            color: #423b39;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #887d78;
+        }
+
+        .checkout-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .info-row,
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee8e5;
+        }
+
+        .info-row span:first-child,
+        .price-row span:first-child {
+            color: #887d78;
+        }
+
+        .price-row.total {
+            border-bottom: none;
+            font-size: 21px;
+            font-weight: bold;
+            padding-top: 20px;
+        }
+
+        .total-amount {
+            color: #a66c76;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff2df;
+            color: #956a32;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #eee8e5;
+            color: #423b39;
+        }
+
+        .print-btn {
+            background: #a66c76;
+            color: white;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .empty-message a {
+            color: #a66c76;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .checkout-card {
+                padding: 22px 17px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            .checkout-card {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Checkout</h1>
+        <p>Review your art commission request.</p>
+    </header>
+
+    <main class="checkout-card" id="checkoutContent">
+
+        <div id="orderDetails"></div>
+
+        <div class="actions">
+            <button class="back-btn" onclick="history.back()">
+                Back
+            </button>
+
+            <button class="print-btn" onclick="window.print()">
+                Print Order Summary
+            </button>
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    const orderDetails = document.getElementById("orderDetails");
+
+    const savedOrder = sessionStorage.getItem("commissionRequest");
+
+    if (!savedOrder) {
+
+        orderDetails.innerHTML = `
+            <div class="empty-message">
+                <h2>No order found.</h2>
+                <p>Please submit a commission request first.</p>
+                <br>
+                <a href="hillarymhylesWebi.html">
+                    Return to homepage
+                </a>
+            </div>
+        `;
+
+    } else {
+
+        try {
+
+            const order = JSON.parse(savedOrder);
+
+            const money = amount =>
+                Number(amount).toLocaleString("en-US", {
+                    style: "currency",
+                    currency: "USD"
+                });
+
+            const addons = Array.isArray(order.addons)
+                ? order.addons
+                : [];
+
+            const addonRows = addons.map(addon => `
+                <div class="price-row">
+                    <span>${escapeHTML(addon.name)}</span>
+                    <span>${money(addon.price)}</span>
+                </div>
+            `).join("");
+
+            orderDetails.innerHTML = `
+
+                <section class="section">
+                    <h2>Customer Information</h2>
+
+                    <div class="info-row">
+                        <span>Username</span>
+                        <strong>${escapeHTML(order.username)}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Email</span>
+                        <strong>${escapeHTML(order.email)}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Commission</span>
+                        <strong>${escapeHTML(order.commissionType || "Bust")}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Characters</span>
+                        <strong>${Number(order.characterCount)}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Reference image</span>
+                        <strong>${escapeHTML(order.referenceFileName || "Not provided")}</strong>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Order Details</h2>
+
+                    <div class="price-row">
+                        <span>Base Price</span>
+                        <span>${money(order.basePrice)}</span>
+                    </div>
+
+                    ${addonRows}
+
+                    <div class="price-row">
+                        <span>Add-on Total</span>
+                        <span>${money(order.addonTotal)}</span>
+                    </div>
+
+                    <div class="price-row total">
+                        <span>Final Total</span>
+                        <span class="total-amount">
+                            ${money(order.finalTotal)}
+                        </span>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Request Status</h2>
+
+                    <p>
+                        Request ID: <strong>${escapeHTML(order.requestId)}</strong>
+                    </p>
+
+                    <span class="status">Pending artist review</span>
+                </section>
+
+                <section class="section">
+                    <h2>Commission Instructions</h2>
+
+                    <p>${escapeHTML(order.instructions || "No additional instructions.")}</p>
+                </section>
+
+            `;
+
+        } catch (error) {
+
+            console.error(error);
+
+            orderDetails.innerHTML = `
+                <div class="empty-message">
+                    <h2>Unable to load your order.</h2>
+                    <p>Please submit your commission again.</p>
+                </div>
+            `;
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+</script>
+
+</body>
+</html>
