@@ -224,6 +224,12 @@ body {
     margin-top: 0;
 }
 
+#hr {
+    width: 80%;
+    margin: 2% auto;
+    border: 1px solid var(--text-color);
+}
+
 /* ========================================
    10. DO'S AND DON'TS
 ======================================== */
