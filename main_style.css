@@ -1,622 +1,349 @@
-
-/* ========================================
-   1. CUSTOMIZATION
-   Change your website design here!
-======================================== */
-
-:root {
-    /* COLORS */
-    --background: #5176cc;
-   /* --template-bg: pink; */
-    --menu-bg: #65f1ba;
-   /* --content-bg: rgb(248, 192, 89);
-    --box1-bg: rgb(89, 230, 248); 
-    --box2-bg: rgb(206, 89, 248); */
-    --box-bg: #cce6ed;
-    --card-bg: #c7e9ed;
-    --pink: #ff66c4;
-    --text-color: #1800ad;
-    --card-text: #17177b;
-    --white: #fdfdfd;
-
-    /* DESIGN */
-    --radius: 5px;
-    --shadow: 5px 5px 5px #073957;
-    --spacing: 20px;
-
-    /* SIZES */
-    --template-width: 1000px;
-    --sidebar-width: 35%;
-    --content-width: 64%;
-}
-
-/* ========================================
-   2. GLOBAL SETTINGS
-======================================== */
-
-* {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
-    background-color: var(--background);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    font-family: "Pixelify Sans", sans-serif;
+  background-color: #5176cc;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  font-family: "Pixelify Sans", sans-serif;
 }
-
-/* ========================================
-   3. MAIN TEMPLATE
-======================================== */
 
 .template {
-    width: 100%;
-    max-width: var(--template-width);
-    min-height: 100vh;
-    margin: auto;
-    padding: 1.25%;
-    background-color: var(--template-bg);
+  width: 800px;
+  height: 1100px;
+  margin: auto;
+  padding: 10px;
+  /* background-color:pink; */
 }
 
-/* ========================================
-   4. HEADER & NAVIGATION
-======================================== */
-
 .banner {
-    width: 100%;
-    height: 200px;
-    margin: auto;
-    border-radius: var(--radius) var(--radius) 0 0;
-    background-image: url("Telephone232.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    box-shadow: var(--shadow);
+  width: 800px;
+  height: 200px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  margin: auto;
+  background-image: url("Telephone232.jpg");
+  background-repeat: no-repeat;
+  background-attachment: center;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 5px 5px 5px #073957;
 }
 
 .Menu {
-    width: 100%;
-    min-height: 30px;
-    margin-bottom: 2%;
-    background-color: var(--menu-bg);
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    flex-wrap: wrap;
-    border-radius: 0 0 var(--radius) var(--radius);
-    box-shadow: var(--shadow);
+  width: 800px;
+  height: 30px;
+  margin-bottom: 16px;
+  background-color: #65f1ba;
+  justify-content: right;
+  align-items: right;
+  display: flex;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  box-shadow: 5px 5px 5px #073957;
 }
 
 .button {
-    margin-right: 1.25%;
-    background-color: var(--menu-bg);
-    border: none;
-    cursor: pointer;
-    font-family: "Pixelify Sans", sans-serif;
-    color: var(--white);
-    font-size: clamp(12px, 2.25vw, 18px);
+  margin-right: 10px;
+  background-color: #65f1ba;
+  border-radius: 0px;
+  border: none;
+  cursor: pointer;
+  font-family: "Pixelify Sans", sans-serif;
+  color: #fdfdfd;
+  font-size: 18px;
 }
 
-/* ========================================
-   5. MAIN CONTENT LAYOUT
-======================================== */
-
 .contents {
-    width: 100%;
-    min-height: 100%;
-    margin-top: 1.25%;
-    background-color: var(--content-bg);
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1%;
+  width: 800px;
+  height: 800px;
+  margin-top: 10px;
+  /*  background-color:rgb(248, 192, 89); */
+  display: flex;
 }
 
 .box1 {
-    width: var(--sidebar-width);
-    min-width: 0;
-    background-color: var(--box1-bg);
+  width: 300px;
+  height: 800px;
+  margin-right: 5px;
+  /* background-color:rgb(89, 230, 248); */
 }
-
-.box2 {
-    width: var(--content-width);
-    min-width: 0;
-    background-color: var(--box2-bg);
-}
-
-/* ========================================
-   6. GENERAL CONTENT BOXES
-======================================== */
-
-#sub_box,
-#sub_box2 {
-    width: 100%;
-    margin-bottom: 2%;
-    margin-right: 1%;
-    border-radius: var(--radius);
-    padding: 2.5%;
-    background-color: var(--box-bg);
-    box-shadow: var(--shadow);
-}
-
-#sub_box {
-    max-width: 300px;
-}
-
-#sub_box2 {
-    max-width: 700px;
-}
-
-/* ========================================
-   7. PROFILE
-======================================== */
 
 .portrait {
-    width: 100%;
-    max-width: 300px;
-    color: var(--text-color);
+  width: 300px;
+  height: 300px;
+  background-color: #cce6ed;
+  margin-bottom: 16px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  color: #1800ad;
+  box-shadow: 5px 5px 5px #073957;
 }
 
 .image {
-    width: 67%;
-    aspect-ratio: 1 / 1;
-    margin: auto;
-    background-image: url("bluewhalecat.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    border-radius: 50%;
-    border: 1px solid var(--text-color);
+  height: 200px;
+  width: 200px;
+  background-image: url("pfp.jpg");
+  background-repeat: no-repeat;
+  background-attachment: center;
+  background-size: cover;
+  border-radius: 100%;
+  margin: auto;
+  border: solid 1px #1800ad;
 }
 
 .titleportrait {
-    padding-top: 1.5%;
-    margin-bottom: 5%;
-    text-align: center;
-    font-size: clamp(14px, 2.5vw, 20px);
-    font-weight: bold;
-    background-color: var(--menu-bg);
-    border-radius: var(--radius) var(--radius) 0 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  padding-top: 5px;
+  margin-bottom: 15px;
+  background-color: #65f1ba;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
 }
 
 .name {
-    margin-top: 6%;
-    text-align: center;
-    font-size: clamp(14px, 2.5vw, 20px);
-    font-weight: bold;
-    font-family: "Pixelify Sans", sans-serif;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+  font-family: "Pixelify Sans", sans-serif;
 }
 
-/* ========================================
-   8. SOCIAL LINKS
-======================================== */
-
-.social_link {
-    width: 100%;
-    max-width: 300px;
-    min-height: 50px;
-    color: var(--text-color);
+.song {
+  width: 300px;
+  height: 140px;
+  background-color: #cce6ed;
+  display: flex;
+  margin-bottom: 16px;
+  border-radius: 5px;
+  color: #1800ad;
+  box-shadow: 5px 5px 5px #073957;
 }
 
-/* ========================================
-   9. ABOUT ME
-======================================== */
-
-.about_me {
-    height: auto;
-    color: var(--text-color);
-    font-size: clamp(12px, 1.9vw, 15px);
-    text-align: justify;
+.song_info {
+  height: 10px;
+  width: 200px;
+  padding: 0px;
+  margin-left: 10px;
+}
+#title_song {
+  font-family: "Pinyon Script", cursive;
+  font-size: 35px;
+  font-weight: normal;
+  margin-top: 30px;
+  margin-bottom: 0px;
+}
+#artist_name {
+  font-size: 15px;
+  margin-top: 0px;
+  margin-bottom: 10px;
 }
 
+audio {
+  width: 190px;
+  height: 20px;
+  background-color: rgb(70, 196, 247);
+}
+
+.cd_image {
+  margin-top: 20px;
+  height: 100px;
+  width: 100px;
+  margin-left: 5px;
+  background-image: url("pfp.jpg");
+  background-repeat: no-repeat;
+  background-attachment: center;
+  background-size: cover;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+}
+
+.calendar {
+  background-color: #cce6ed;
+  color: #1800ad;
+  padding: 0px;
+  margin: 0px;
+  height: 320px;
+  border-radius: 5px;
+  box-shadow: 5px 5px 5px #073957;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  margin: 0pc;
+}
+
+.btn {
+  cursor: pointer;
+}
+
+#month-year {
+  font-weight: bold;
+  font-size: 20px;
+}
+.weekdays,
+.days {
+  display: flex;
+  flex-wrap: wrap;
+}
+.days {
+  height: 210px;
+}
+.weekdays div,
+.days div {
+  width: 14.28%;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 5px;
+}
+.days div {
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.days div:hover {
+  background-color: white;
+  color: orangered;
+}
+.days .today {
+  background-color: orangered;
+  color: white;
+}
+.days .fade {
+  color: #555;
+}
+
+.box2 {
+  width: 600px;
+  height: 800px;
+  margin-left: 5px;
+  /* background-color:rgb(184, 89, 248); */
+  box-sizing: border-box;
+  padding: 0px;
+}
+
+.dev_intro {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fdfdfd;
+  text-align: left;
+  padding-top: 5px;
+  padding-left: 10px;
+  margin-bottom: 0px;
+  background-color: #65f1ba;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  box-shadow: 5px 5px 5px #073957;
+}
+
+.dev_intro_text {
+  box-sizing: border-box;
+  background-color: #cce6ed;
+  height: 300px;
+  font-size: 15px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  padding-top: 20px;
+  color: #1800ad;
+  box-shadow: 5px 5px 5px #073957;
+}
 .nicetomeetyou {
-    color: #ed535b;
-    font: bold clamp(22px, 3.75vw, 30px) "Pinyon Script", cursive;
-    padding-left: 20%;
-    margin-bottom: 0;
+  font-family: "Pinyon Script", cursive;
+  font-size: 30px;
+  font-weight: bold;
+  padding-left: 15px;
+  margin-bottom: 0px;
+  color: #ed535b;
+}
+.text2 {
+  font-size: 15px;
+  padding-left: 40px;
+  padding-right: 20px;
+  margin-top: 0px;
+  text-align: justify;
+  padding-bottom: 30px;
+}
+.text3 {
+  font-size: 15px;
+  padding-left: 15px;
+  padding-right: 20px;
+  margin-top: 0px;
+  text-align: justify;
+  margin-bottom: 75px;
+}
+.email_link {
+  font-size: 15px;
+  padding-left: 15px;
+  padding-right: 20px;
+  margin-top: 0px;
+  text-align: right;
+  color: #ed535b;
+}
+a:link {
+  color: #ed535b;
 }
 
-.sub_text_aboutme {
-    padding-left: 8%;
-    padding-right: 8%;
-    margin-top: 0;
+div.picturebox_wheretofindmebox {
+  height: 200px;
+  width: 100%;
+  margin-top: 15px;
+  display: flex;
+  justify-content: right;
+  box-sizing: border-box;
+  padding-right: 0px;
+}
+.picturebox {
+  width: 200px;
+  height: 190px;
+  background-color: #e8f1f3;
+  margin-top: 5px;
+  margin-right: 50px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: #cce6ed outset 3px;
+  box-shadow: 5px 5px 5px #073957;
+}
+
+.picturebox_image {
+  margin-bottom: 25px;
+  width: 180px;
+  height: 150px;
+  background-image: url("pfp.jpg");
+  background-repeat: no-repeat;
+  background-attachment: center;
+  background-size: cover;
+  border-radius: 3px;
+  border: #cce6ed inset 3px;
+}
+
+.wheretofindmebox {
+  width: 200px;
+  height: 200px;
+  background-color: #cce6ed;
+  color: #1800ad;
+  border-radius: 5px;
+  margin-left: 0px;
+  font-family: "Pinyon Script", cursive;
+  font-weight: normal;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 5px 5px 5px #073957;
 }
 
 
-
-/* ========================================
-   10. DO'S AND DON'TS
-======================================== */
-
-.Do_dont {
-    text-align: justify;
-    color : var(--text-color);
-}
-
-.do_and_dont_title {
-    line-height: 1.2;
-    padding-left: 8%;
-    padding-right: 8%;
-    margin: 1%;
-}
-
-.do_and_dont_item {
-    line-height: 1.2;
-    padding-left: 14%;
-    padding-right: 8%;
-    margin: 0;
-}
-
-/* ========================================
-   11. TERMS OF SERVICE
-======================================== */
-
-.terms_of_service {
-    width: 100%;
-    max-width: 300px;
-    margin-bottom: 2%;
-    margin-right: 1%;
-    padding: 2.5%;
-    color: #fff5ed;
-    text-align: justify;
-    background-color: var(--pink);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.terms_title {
-    padding-left: 8%;
-    padding-right: 8%;
-    margin: 5%;
-    text-align: center;
-    font: bold clamp(25px, 3.75vw, 30px) "Pinyon Script", cursive;
-}
-
-.terms_intro,
-.terms_subtitle,
-.terms_item {
-    padding-left: 5%;
-    padding-right: 8%;
-    margin: 0;
-    font-family: "DM Sans", sans-serif;
-    line-height: 1.4;
-}
-
-.terms_notice {
-    max-width: 100%;
-    margin-left: 5%;
-    font-family: "DM Sans", sans-serif;
-    overflow-wrap: break-word;
-}
-
-/* ========================================
-   12. ART SLIDESHOW
-======================================== */
-
-.slideshow-container {
-    max-width: 100%;
-    position: relative;
-    margin: auto;
-}
-
-.mySlides {
-    display: none;
-}
-
-.prev,
-.next {
-    position: absolute;
-    top: 50%;
-    width: auto;
-    margin-top: -22px;
-    padding: 16px;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.6s ease;
-    border-radius: 0 3px 3px 0;
-    user-select: none;
-}
-
-.next {
-    right: 0;
-}
-
-.prev:hover,
-.next:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-
-.text {
-    position: absolute;
-    bottom: 8px;
-    width: 100%;
-    padding: 8px 12px;
-    color: #f2f2f2;
-    font-size: 15px;
-    text-align: center;
-}
-
-.numbertext {
-    position: absolute;
-    top: 0;
-    padding: 8px 12px;
-    color: #f2f2f2;
-    font-size: 12px;
-}
-
-.dot {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    margin: 0 2px;
-    background-color: #bbb;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: background-color 0.6s ease;
-}
-
-.active,
-.dot:hover {
-    background-color: #717171;
-}
-
-.fade {
-    animation: fade 1.5s;
-}
-
-@keyframes fade {
-    from { opacity: 0.4; }
-    to { opacity: 1; }
-}
-
-/* ========================================
-   13. COMMISSION PAGE
-======================================== */
-
-.artcom-page {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 2%;
-}
-
-/* CARD GRID */
-
-.artcom-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--spacing);
-    width: 100%;
-    align-items: stretch;
-}
-
-/* CARD */
-
-.artcom-card {
-    width: 100%;
-    min-width: 0;
-    height: 100%;
-    padding: 15px;
-    background-color: var(--card-bg);
-    border: 2px solid #b5e4ed;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    color: var(--card-text);
-    font-family: "DM Sans", sans-serif;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.artcom-card:hover {
-    transform: translateY(-3px);
-}
-
-/* SELECTED CARD */
-
-.artcom-card.artcom-selected {
-    border: 2px solid #43e6ae;
-    box-shadow: 0 0 12px #43e6ae,
-                0 0 22px rgba(67, 230, 174, 0.4);
-}
-
-/* IMAGE */
-
-.artcom-image-wrapper {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border: 2px solid #547cc0;
-    border-radius: var(--radius);
-}
-
-.artcom-preview-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* BADGES */
-
-.artcom-badges {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 6px;
-    margin: 8px 0 12px;
-    flex-wrap: wrap;
-}
-
-.artcom-slot-badge,
-.artcom-delivery-badge {
-    padding: 5px 9px;
-    background-color: #64e5b8;
-    border-radius: var(--radius);
-    color: #145b77;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-/* TITLE */
-
-.artcom-title {
-    margin: 0 0 8px;
-    color: var(--card-text);
-    font-family: "Pixelify Sans", sans-serif;
-    font-size: clamp(16px, 2vw, 20px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.3px;
-}
-
-/* DIVIDER */
-
-.artcom-divider {
-    height: 2px;
-    margin: 8px 0 14px;
-    border: none;
-    background-color: #547cc0;
-}
-
-/* DETAILS */
-
-.artcom-details {
-    padding-left: 9px;
-    color: var(--card-text);
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-.artcom-detail-item {
-    margin: 0 0 3px;
-}
-
-/* PRICE */
-
-.artcom-price {
-    margin-top: 12px;
-    color: var(--card-text);
-    font-family: "Pixelify Sans", sans-serif;
-    font-size: 27px;
-    font-weight: 700;
-    text-align: right;
-    line-height: 1;
-}
-
-/* SELECTION */
-
-.artcom-selection {
-    margin-top: 14px;
-    text-align: center;
-}
-
-.artcom-selection-text {
-    margin-bottom: 8px;
-    color: white;
-    font-family: "DM Sans", sans-serif;
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-/* BUTTON */
-
-.artcom-continue-button {
-    padding: 8px 20px;
-    background-color: #55e3b2;
-    border: none;
-    border-radius: var(--radius);
-    color: #164e71;
-    font-family: "Pixelify Sans", sans-serif;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.artcom-continue-button:hover:not(:disabled) {
-    background-color: #35c998;
-    transform: translateY(-2px);
-}
-
-.artcom-continue-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-/* ========================================
-   14. FOOTER
-======================================== */
-
-footer {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9999;
-
-    width: 80%;
-    padding: 15px;
-    background-color: var(--pink);
-    color: white;
-    text-align: center;
-    box-sizing: border-box;
-
-    border-radius: 15px 15px 0 0;
-    box-shadow: 10px 10px 10px #073957;
-}
-
-/* ========================================
-   15. RESPONSIVE DESIGN
-======================================== */
-
-/* TABLET */
-
-@media (max-width: 800px) {
-
-    .artcom-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-    .template {
-        width: 100%;
-        padding: 2%;
-    }
-
-    .contents {
-        flex-direction: column;
-    }
-
-    .box1,
-    .box2 {
-        width: 100%;
-    }
-
-    #sub_box,
-    #sub_box2 {
-        max-width: 100%;
-    }
-
-    .banner {
-        height: 150px;
-    }
-
-    .artcom-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .artcom-card {
-        height: auto;
-    }
-
-    .artcom-image-wrapper {
-        height: 220px;
-    }
+.current_read_box {
+  height: 230px;
+  background-color: #cce6ed;
+  display: flex;
+  margin-top: 20px;
+  border-radius: 5px;
+  color: #1800ad;
+  box-shadow: 5px 5px 5px #073957;
 }
